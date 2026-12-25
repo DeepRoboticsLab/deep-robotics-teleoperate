@@ -20,9 +20,12 @@ DEEPRobotics Teleoperate 是面向 DR02 Pro 人形机器人的 ROS 2 遥操作�
 
 ```text
 PICO + XRoboToolkit ──► Robotics Service / PXREA ──► state_machine
-                                                        │
-                    /JOINTS_DATA ◄── DR02 Pro / MuJoCo ─┤─► /JOINTS_CMD
-              可选末端执行器反馈 ◄─────────────────────└─► 可选末端执行器指令
+
+DR02 Pro / MuJoCo ── /JOINTS_DATA ──► state_machine
+DR02 Pro / MuJoCo ◄── /JOINTS_CMD ─── state_machine
+
+末端执行器（可选）── 反馈 ──► state_machine
+末端执行器（可选）◄─ 指令 ─── state_machine
 ```
 
 ## 获取源码

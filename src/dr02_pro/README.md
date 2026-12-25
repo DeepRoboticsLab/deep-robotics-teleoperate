@@ -4,8 +4,12 @@
 [Repository overview](../../README.md)
 
 `dr02_tele` provides the `state_machine` executable for DR02 Pro upper-body
-teleoperation. PICO always controls the waist and both arms. End-effector
-control is disabled by default and can be enabled explicitly at runtime.
+teleoperation. In `Teleoperation`, the PICO headset updates the waist targets,
+and the left and right controllers update their respective arm targets. The
+state machine publishes commands for all 31 joints on `/JOINTS_CMD`, holding
+the leg and neck targets at the positions captured on entry to that state.
+
+End-effector control is disabled by default and can be enabled explicitly at runtime.
 
 ## Choose a Workflow
 
@@ -44,9 +48,16 @@ Common combinations:
 | `--ee zhixing` | Arms, waist, and Zhixing grippers; no recording |
 | `--ee zhixing --record` | Arms, waist, and Zhixing grippers; 16-dimensional data |
 
-Recording requires RealSense support and all three configured cameras. See the
-[recording guide](docs/RECORDING.md) for camera mapping, controls, and file
-format.
+Recording requires RealSense support and three configured cameras.
+
+| Mounting position | Recommended camera |
+| --- | --- |
+| Left wrist | RealSense D405 |
+| Right wrist | RealSense D405 |
+| Head | RealSense D435 |
+
+See the [recording guide](docs/RECORDING.md) for camera mapping, controls, and
+file format.
 
 ## Controls
 

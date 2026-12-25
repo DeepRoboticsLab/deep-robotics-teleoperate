@@ -22,9 +22,12 @@ record either arms only or arms plus the selected end effector.
 
 ```text
 PICO + XRoboToolkit ──► Robotics Service / PXREA ──► state_machine
-                                                        │
-                    /JOINTS_DATA ◄── DR02 Pro / MuJoCo ─┤─► /JOINTS_CMD
-        optional end-effector feedback ◄────────────────└─► optional end-effector command
+
+DR02 Pro / MuJoCo ── /JOINTS_DATA ──► state_machine
+DR02 Pro / MuJoCo ◄── /JOINTS_CMD ─── state_machine
+
+End effector (optional) ── feedback ──► state_machine
+End effector (optional) ◄─ commands ─── state_machine
 ```
 
 ## Get the Source

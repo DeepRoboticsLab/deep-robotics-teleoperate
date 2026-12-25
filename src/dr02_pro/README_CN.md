@@ -3,7 +3,10 @@
 [English](README.md) | **简体中文** ·
 [返回仓库总览](../../README_CN.md)
 
-`dr02_tele` 提供 DR02 Pro 上半身遥操作程序 `state_machine`。PICO 默认控制腰部和双臂；
+`dr02_tele` 提供 DR02 Pro 上半身遥操作程序 `state_machine`。在 `Teleoperation` 状态下，
+PICO 头显更新腰部目标，左右手柄分别更新对应机械臂的目标。状态机通过 `/JOINTS_CMD` 发布完整的
+31 关节指令，腿部和颈部的目标保持为进入该状态时记录的位置。
+
 末端执行器默认关闭，必须通过运行参数显式启用。
 
 ## 选择运行方式
@@ -41,8 +44,15 @@ ros2 run dr02_tele state_machine [--log] [--record] [--record-dir PATH] [--ee zh
 | `--ee zhixing` | 双臂、腰部和知行夹爪，不录制 |
 | `--ee zhixing --record` | 双臂、腰部和知行夹爪，录制 16 维数据 |
 
-录制功能需要 RealSense 支持和三台已配置的相机。相机映射、录制操作及文件格式见
-[三相机数据录制](docs/RECORDING_CN.md)。
+录制功能需要 RealSense 支持和三台已配置的相机。
+
+| 安装位置 | 推荐相机 |
+| --- | --- |
+| 左腕 | RealSense D405 |
+| 右腕 | RealSense D405 |
+| 头部 | RealSense D435 |
+
+相机映射、录制操作及文件格式见[三相机数据录制](docs/RECORDING_CN.md)。
 
 ## 控制方式
 
